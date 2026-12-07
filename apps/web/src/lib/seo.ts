@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 
-export const LAST_UPDATED_ISO = '2026-12-06';
+export const DEFAULT_SITE_URL = 'https://shrinkto.loopwave.me';
+export const LAST_UPDATED_ISO = '2026-12-07';
 export const LAST_UPDATED_LABEL = 'December 2026';
 
 export function getSiteUrl(): string {
-  const raw = process.env.PUBLIC_SITE_URL || 'http://localhost:3000';
+  const raw = process.env.PUBLIC_SITE_URL || DEFAULT_SITE_URL;
   return raw.replace(/\/+$/, '');
 }
 
@@ -21,14 +22,19 @@ export function buildPageMetadata(params: {
   noIndex?: boolean;
 }): Metadata {
   const url = absoluteUrl(params.path);
+  const ogImage = absoluteUrl('/opengraph-image');
+
   return {
     title: params.title,
     description: params.description,
     alternates: {
       canonical: url,
+      types: {
+        'text/plain': absoluteUrl('/llms.txt'),
+      },
     },
     robots: params.noIndex
-      ? { index: false, follow: false }
+      ? { index: false, follow: true }
       : {
           index: true,
           follow: true,
@@ -47,11 +53,20 @@ export function buildPageMetadata(params: {
       description: params.description,
       url,
       locale: 'en_US',
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: 'ShrinkTo — Free PDF & Image Compression Tools',
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title: params.title,
       description: params.description,
+      images: [ogImage],
     },
   };
 }

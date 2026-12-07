@@ -67,7 +67,7 @@ export default function HomePage() {
 
   const webAppJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'WebApplication',
+    '@type': 'SoftwareApplication',
     name: 'ShrinkTo',
     url: absoluteUrl('/'),
     applicationCategory: 'UtilitiesApplication',
@@ -80,10 +80,10 @@ export default function HomePage() {
       priceCurrency: 'INR',
     },
     featureList: [
-      'Compress images to exact KB limits (20 KB to 1 MB) in-browser',
-      'Merge multiple PDFs with drag-and-drop ordering and front-page previews',
-      'Resize, crop, rotate, and convert JPG, PNG, and WebP images locally',
-      'Convert images to A4 PDF documents',
+      'Compress JPG, PNG, and WebP images to exact KB limits (20 KB to 1 MB) in-browser',
+      'Crop images visually by pixel coordinates, resize by pixels or percentage, and rotate/flip with live preview',
+      'Upscale images 2x–4x using Lanczos-3 + Contrast-Adaptive Sharpening, remove backgrounds, watermark, and redact regions',
+      'Merge, split, rotate, organize, crop, repair, OCR, and compress PDFs and DOCX files locally in-browser',
     ],
   };
 

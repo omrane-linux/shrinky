@@ -81,6 +81,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title,
     description,
     path: `/${slug}`,
+    noIndex: tool.status === 'coming-soon',
   });
 }
 
@@ -111,7 +112,7 @@ export default async function ToolOrSeoPage({ params }: PageProps) {
 
   const webAppJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'WebApplication',
+    '@type': 'SoftwareApplication',
     name: `ShrinkTo — ${h1}`,
     url: pageUrl,
     applicationCategory: 'UtilitiesApplication',

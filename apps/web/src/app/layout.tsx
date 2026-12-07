@@ -35,6 +35,12 @@ export const metadata: Metadata = {
   description:
     'Compress images to exact KB targets (50 KB, 100 KB, 200 KB), merge PDFs, resize, crop, and convert files free in your browser with no sign-up.',
   applicationName: 'ShrinkTo',
+  alternates: {
+    canonical: getSiteUrl(),
+    types: {
+      'text/plain': absoluteUrl('/llms.txt'),
+    },
+  },
   keywords: [
     'compress image to 50kb',
     'compress image to 100kb',
@@ -64,12 +70,21 @@ export const metadata: Metadata = {
     title: 'ShrinkTo — Free PDF & Image Tools to Exact KB',
     description:
       'Compress images to exact KB targets, merge PDFs, resize, crop, and convert files free in your browser.',
+    images: [
+      {
+        url: absoluteUrl('/opengraph-image'),
+        width: 1200,
+        height: 630,
+        alt: 'ShrinkTo — Free PDF & Image Compression Tools',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'ShrinkTo — Free PDF & Image Tools to Exact KB',
     description:
       'Compress images to exact KB targets, merge PDFs, resize, crop, and convert files free in your browser.',
+    images: [absoluteUrl('/opengraph-image')],
   },
 };
 

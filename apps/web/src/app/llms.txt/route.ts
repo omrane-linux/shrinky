@@ -15,30 +15,36 @@ export function GET() {
   const liveTools = tools.filter((t) => t.status === 'live');
   const pdfTools = tools.filter((t) => t.section === 'pdf');
   const imageTools = tools.filter((t) => t.section === 'image');
+  const comingSoonTools = tools.filter((t) => t.status !== 'live');
   const intents = getAllIntentPages();
-  const sizePages = getAllSeoSizePages();
+  const sizePages = getAllSeoSizePages().filter((s) => s.tool.status === 'live');
   const maxFreeFile = formatMB(getMaxPerFileMB('free'));
 
   const lines: string[] = [
     '# ShrinkTo',
     '',
-    '> Free, browser-first PDF and image compression, merging, resizing, and format conversion tools with exact KB target compression, REST API, and MCP server.',
+    '> Free, browser-first PDF, image, and Word (.docx) utility platform at https://shrinkto.loopwave.me with exact-KB compression, visual pixel crop/resize/rotate, Lanczos-3 upscaling, OCR, and zero-upload privacy.',
     '',
     `Last updated: ${LAST_UPDATED_ISO}`,
     `Canonical URL: ${absoluteUrl('/')}`,
+    `Sitemap: ${absoluteUrl('/sitemap.xml')}`,
+    `Full LLM Reference: ${absoluteUrl('/llms-full.txt')}`,
     '',
     '## Key Technical Facts',
-    '- Image tools (Compress Image, Resize Image, Crop Image, Rotate & Flip Image, Convert Image, Image to PDF) and Merge PDF execute 100% locally in the user browser without uploading files to a server.',
-    '- Exact-KB image compression uses binary search across quality 95 to 10 (converging in <= 8 passes), followed by 10% dimension scaling down to a 200 px longest-side floor if needed.',
-    `- Free web tools require no account or sign-up and support files up to ${maxFreeFile} per file (tool-group dependent).`,
-    `- Server-processed document tools follow this rule: ${SERVER_DELETION_PROMISE} Never log file contents.`,
+    `- All ${liveTools.length} live tools run 100% locally inside the user's browser (HTML5 Canvas, pdf-lib, pdfjs-dist, JSZip, Tesseract.js) so files never leave the device.`,
+    '- Exact-KB image compression uses binary search across quality 95 to 10 (converging in <= 8 passes), followed by 10% dimension scaling down to a 200 px longest-side floor, and switches PNG inputs to WebP under format=auto when lossless PNG inflates file size.',
+    '- Free for everyone in Phase 1 with zero sign-up or login required, supporting up to ' +
+      `${maxFreeFile} per file (tool-group dependent).`,
+    `- Future Phase 2 server worker tools follow this deletion rule: ${SERVER_DELETION_PROMISE} Never log file contents.`,
     '',
-    '## Core Directories',
-    `- [Homepage](${absoluteUrl('/')}): Universal dropzone with smart file-type detection and full PDF + Image service catalog.`,
-    `- [All PDF Tools](${absoluteUrl('/pdf-tools')}): ${pdfTools.length} PDF tools including Merge, Split, Compress, Convert, Edit, Sign, and Security.`,
-    `- [All Image Tools](${absoluteUrl('/image-tools')}): ${imageTools.length} image tools including Exact-KB Compress, Resize, Crop, Rotate, Convert, and Image to PDF.`,
+    '## Core Pages',
+    `- [Homepage](${absoluteUrl('/')}): Universal dropzone with automatic file-type detection and full tool catalog.`,
+    `- [All PDF Tools](${absoluteUrl('/pdf-tools')}): ${pdfTools.length} PDF tools including Merge, Split, Compress, Rotate, Organize, Crop, Repair, Scan to PDF, and OCR.`,
+    `- [All Image Tools](${absoluteUrl('/image-tools')}): ${imageTools.length} image tools including Exact-KB Compress, Pixel/Percent Resize, Visual Crop, Live-Preview Rotate, Convert, Image to PDF, Watermark, Background Removal, Lanczos-3 Upscale, and Blur/Redact.`,
+    `- [Guides & Notes](${absoluteUrl('/blog')}): Plain-English guides on exam photo limits, local browser privacy, and MCP setup.`,
     `- [MCP & API Guide](${absoluteUrl('/mcp')}): Streamable HTTP Model Context Protocol integration guide for Claude and Cursor.`,
-    `- [Availability](${absoluteUrl('/pricing')}): 100% free for everyone in Phase 1 with no login required; accounts and Pro plans coming in Phase 2.`,
+    `- [Privacy Policy](${absoluteUrl('/privacy')}): Zero-upload browser execution and 10-minute max server deletion policy.`,
+    `- [Terms & Conditions](${absoluteUrl('/terms')}): Acceptable use and fair-use limits.`,
     '',
     '## Live Browser Tools',
     ...liveTools.map(
@@ -57,10 +63,10 @@ export function GET() {
         `- [${s.tool.name} under ${s.targetKB >= 1024 ? `${s.targetKB / 1024} MB` : `${s.targetKB} KB`}](${absoluteUrl(`/${s.slug}`)})`,
     ),
     '',
-    '## Additional PDF Tools',
-    ...pdfTools
-      .filter((t) => t.status !== 'live')
-      .map((t) => `- [${t.name}](${absoluteUrl(`/${t.id}`)}): ${t.benefit}`),
+    '## Coming Soon (Phase 2)',
+    ...comingSoonTools.map(
+      (t) => `- ${t.name} (${t.id}): ${t.benefit}`,
+    ),
   ];
 
   return new Response(lines.join('\n'), {
