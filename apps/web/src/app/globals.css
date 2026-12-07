@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@import "@shrinkto/ui/tokens.css";
+@source "../../../../packages/ui/src";
+
+html {
+  color-scheme: light;
+  background-color: #FAF7F2;
+  color: #16130F;
+}
+
+body {
+  background-color: #FAF7F2;
+  color: #16130F;
+  font-family: var(--font-body, 'Instrument Sans', system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
