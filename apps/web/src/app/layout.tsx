@@ -1,27 +1,27 @@
 import type { Metadata } from 'next';
-import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { absoluteUrl, getSiteUrl } from '@/lib/seo';
 import './globals.css';
 
-const headingFont = Bricolage_Grotesque({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
+const headingFont = localFont({
+  src: './fonts/bricolage-grotesque-latin.woff2',
+  weight: '500 700',
   variable: '--font-heading',
   display: 'swap',
 });
 
-const bodyFont = Instrument_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
+const bodyFont = localFont({
+  src: './fonts/instrument-sans-latin.woff2',
+  weight: '400 600',
   variable: '--font-body',
   display: 'swap',
 });
 
-const monoFont = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '700'],
+const monoFont = localFont({
+  src: './fonts/jetbrains-mono-latin.woff2',
+  weight: '400 700',
   variable: '--font-mono',
   display: 'swap',
 });
