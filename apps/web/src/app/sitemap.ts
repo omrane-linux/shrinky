@@ -2,6 +2,8 @@ import type { MetadataRoute } from 'next';
 import { getAllIntentPages, getAllSeoSizePages, getAllTools } from '@shrinkto/tools';
 import { LAST_UPDATED_ISO, getSiteUrl } from '@/lib/seo';
 
+export const dynamic = 'force-static';
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = getSiteUrl();
   const lastModified = new Date(LAST_UPDATED_ISO);

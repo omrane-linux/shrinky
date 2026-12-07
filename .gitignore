@@ -2,6 +2,8 @@ node_modules
 .next
 dist
 build
+out
+.wrangler
 .turbo
 *.tsbuildinfo
 .env
